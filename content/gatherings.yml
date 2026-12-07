@@ -1,0 +1,21 @@
+# Upcoming gatherings. Edit in the site editor under "Gatherings", or by hand.
+# Each gathering needs a title and a date (YYYY-MM-DD). Everything else is optional.
+# Past dates hide themselves automatically the day after the gathering.
+# When there are no upcoming dates, the "no dates" message below is shown instead.
+
+events: []
+#  Example (copy, remove the leading "#  " and fill in):
+#  - title: Forge your first hook
+#    date: 2027-01-16
+#    time: 10 AM to 2 PM
+#    price: $85
+#    spots: 6 spots
+#    description: Learn to draw out, scroll and twist a hook you take home, then lunch from the fire.
+#    button_text: Reserve
+#    button_link: "#contact"
+
+no_dates_title: Next dates coming soon
+no_dates_text: >-
+  Gatherings range from forging a first hook or bracelet to mead making afternoons and fire and feast nights.
+  Get in touch and we will let you know when the next one is set.
+no_dates_button: Ask to Be Told

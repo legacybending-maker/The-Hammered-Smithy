@@ -1,0 +1,26 @@
+# Photos in the "From the Forge" gallery, in the order shown.
+# Edit in the site editor under "Gallery", or by hand. Photos live in /images.
+# Multiples of 3 fill the grid evenly. focus_top: true keeps faces in frame when cropped.
+
+heading_small: From the Forge
+heading: Fire, iron and the work between
+photos:
+  - image: /images/blade.jpg
+    alt: A hand forged blade with a hammered finish resting on chain
+    caption: Fresh off the anvil
+  - image: /images/gas-forge.jpg
+    alt: A bar of steel heating in the orange glow of a gas forge
+    caption: Bringing it to heat
+  - image: /images/crucible-melt.jpg
+    alt: A crucible of metal melting in a glowing forge
+    caption: Crucible melt
+  - image: /images/hammer-strike.jpg
+    alt: Jeff raising a hammer over the anvil
+    caption: The hammer comes down
+    focus_top: true
+  - image: /images/anvil-outdoors.jpg
+    alt: A red anvil on a wooden stump wrapped in chain, in a sunny garden
+    caption: The anvil, out in the garden
+  - image: /images/forge-cart.jpg
+    alt: A glowing forge on a rolling stand beside a small red trimmed shed
+    caption: The Smithy

@@ -1,0 +1,13 @@
+# Checks every change (from Jeff's editor, Claude or ChatGPT) still builds.
+# A red X on a pull request means: don't merge yet, the build has a problem.
+name: Check the site builds
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install jinja2 pyyaml
+      - run: python build.py

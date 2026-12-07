@@ -1,0 +1,16 @@
+# Site-wide details used in the header, hero, contact section and footer.
+# Edit in the site editor (yoursite/admin) under "Site settings", or by hand.
+# Anything in [square brackets] shows on the site as a dashed "still to fill in" box.
+
+site_name: The Hammered Smithy
+page_title: The Hammered Smithy · Hand Forged Iron, Mead & Ale
+description: Hand forged ironwork, small batch mead and beer, and gatherings where we teach, cook and share a table.
+established: "[YEAR]"
+town: Portland, Oregon
+email: "[hello@thehammeredsmithy.com]"
+location_note: Portland, Oregon. Exact location shared when you book.
+social:
+  - name: "[Instagram / Facebook links]"
+    url: ""
+footer_motto: Forged · Brewed · Gathered
+footer_fine_print: "[Please enjoy responsibly. 21+ for all pours.]"

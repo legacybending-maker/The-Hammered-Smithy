@@ -1,0 +1,109 @@
+# Homepage wording, section by section, top to bottom.
+# Edit in the site editor under "Homepage text", or by hand.
+# Blank line = new paragraph. Links: [link text](https://example.com)
+# Anything else in [square brackets] shows as a dashed "still to fill in" box.
+
+hero:
+  headline: |-
+    Iron shaped by hand.
+    Mead poured by the fire.
+  intro: >-
+    Hand forged pieces for the hearth and the home, old world mead, beer and wine,
+    and gatherings where we teach the old crafts and share a long table.
+  button_main: See Upcoming Gatherings
+  button_second: Browse the Forge
+
+pillars:
+  - icon: "⚒"
+    title: Forged
+    text: Hooks, bracelets, knives and garden tools, each one drawn out on the anvil by hand.
+  - icon: "🍯"
+    title: Brewed
+    text: Old world mead, beer and wine, fermenting with the seasons and our mood.
+  - icon: "🔥"
+    title: Gathered
+    text: Classes at the forge, food from the fire, and good company to share it with.
+
+forge:
+  heading_small: The Forge
+  heading: Made to be used, and made to last
+  text: |-
+    Every piece starts as plain bar stock and leaves the forge with the marks of the hammer still on it.
+    Some are built for work, some for the wall, and the best ones for both.
+
+    What we forge depends on what strikes our fancy that day. A few things that come off the anvil:
+  items:
+    - name: Hooks
+      note: For coats, pots, tools and anything that needs hanging
+    - name: Bracelets
+      note: Twisted, scrolled and hammered
+    - name: Knives
+      note: Forged blades with a working edge
+    - name: Garden tools
+      note: Made to dig, cut and last
+    - name: Commissions
+      note: Tell us what you need
+  button: Ask About a Commission
+  photo: /images/forge-at-the-anvil.jpg
+  photo_alt: Jeff mid swing with a hammer over a glowing bar on the anvil
+
+brewhouse:
+  heading_small: The Brewhouse
+  heading: Whatever is in season
+  text: >-
+    We keep a rotating variety of old world mead, beer and wine fermenting, depending on our mood
+    and what the season brings in. There is no fixed list. Ask what is pouring at the next gathering.
+  partner_note: >-
+    Many of our brews use wild foraged herbs from
+    [Craft & Cauldron](https://www.instagram.com/craftandcauldron/),
+    the herbalism and foraging company run by Erika Ironwood.
+  photo: /images/brew-pouring-carboy.jpg
+  photo_alt: Jeff pouring a fresh batch through a funnel into a glass carboy
+  photo_strip:
+    - image: /images/brew-swirl.jpg
+      alt: Honey swirling into a bucket of must
+      caption: Honey into the must
+    - image: /images/brew-spruce-tips.jpg
+      alt: Spruce tips steeping in a fermenting jar
+      caption: Spruce tips steeping
+    - image: /images/brew-carboy.jpg
+      alt: A golden mead fermenting in a glass carboy with an airlock
+      caption: Slow and patient
+    - image: /images/brew-honey-pour.jpg
+      alt: Pouring an amber brew into a small jar among fresh herbs
+      caption: The first pour
+    - image: /images/brew-jug-pour.jpg
+      alt: Jeff pouring a jug of amber brew into a steel pot on the stove
+      caption: Into the pot
+  cards:
+    - kind: Mead
+      title: Honey wine, the old way
+      text: Honey, water and patience, sometimes with fruit, spice or wild foraged herbs from the season.
+    - kind: Beer
+      title: Small batch ales
+      text: Brewed a little at a time, from light and bright to dark and malty for long evenings.
+    - kind: Wine
+      title: Country wines
+      text: "Made from whatever is ripe: fruit, berries and the odd surprise from the garden."
+
+gatherings:
+  heading_small: Gatherings
+  heading: Learn the craft. Share the table.
+  text: Hands on classes at the forge, followed by food cooked over the fire and a pour from the brewhouse.
+  photo: /images/gathering-by-the-fire.jpg
+  photo_alt: Jeff and Erika sitting by a brick hearth fire while a long bar heats in the coals
+
+story:
+  heading_small: Our Story
+  heading: Old ways, kept alive by hand
+  text: >-
+    [A few sentences in Jeff's own words: how the forge started, why mead and beer, and what a
+    gathering at the Smithy feels like.]
+  signed: "Jeff, [title, e.g. smith & brewer]"
+  photo: /images/smith-portrait.jpg
+  photo_alt: Jeff smiling at the anvil, tongs in hand
+
+contact:
+  heading_small: Get in Touch
+  heading: Come by the fire
+  text: Questions about a commission, a class, or what is brewing? Send word and we will get back to you.

@@ -1,0 +1,228 @@
+{#- ============================================================
+    Homepage template. build.py fills this in from content/*.yml
+    and writes the finished page to public/index.html.
+
+    {{ x }}            prints a value (escaped)
+    {{ x | text }}     prints text: [link](url) becomes a link, other [brackets] become a placeholder box
+    {{ x | paras }}    same as text, but blank lines become separate <p> paragraphs
+    {{ x | safe_url }} a link, or #contact if it isn't a web/email/phone/on-page link
+    {% for ... %}      repeats a block once per item in a list
+
+    Wording and photos belong in content/*.yml, not here.
+    Layout and markup belong here. Styling belongs in css/style.css.
+============================================================ -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ settings.page_title }}</title>
+  <meta name="description" content="{{ settings.description }}">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">&#9874;</span>
+        <span class="brand-name">{{ settings.site_name }}</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#forge">{{ home.forge.heading_small }}</a>
+        <a href="#brewhouse">{{ home.brewhouse.heading_small }}</a>
+        <a href="#gatherings">{{ home.gatherings.heading_small }}</a>
+        <a href="#about">{{ home.story.heading_small }}</a>
+        <a href="#contact" class="nav-cta">{{ home.contact.heading_small }}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Est. {{ settings.established | text }} &middot; {{ settings.town }}</p>
+        <h1>{{ home.hero.headline | lines }}</h1>
+        <p class="lede">{{ home.hero.intro | text }}</p>
+        <div class="hero-actions">
+          <a class="btn btn-ember" href="#gatherings">{{ home.hero.button_main }}</a>
+          <a class="btn btn-ghost" href="#forge">{{ home.hero.button_second }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THREE PILLARS ============ -->
+    <section class="pillars">
+      <div class="wrap pillar-grid">
+        {%- for p in home.pillars %}
+        <article class="pillar">
+          <div class="pillar-icon" aria-hidden="true">{{ p.icon }}</div>
+          <h2>{{ p.title }}</h2>
+          <p>{{ p.text | text }}</p>
+        </article>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <!-- ============ THE FORGE ============ -->
+    <section id="forge" class="section">
+      <div class="wrap split">
+        <div class="split-media">
+          <img class="photo" src="{{ home.forge.photo }}" alt="{{ home.forge.photo_alt }}" loading="lazy">
+        </div>
+        <div class="split-text">
+          <p class="eyebrow">{{ home.forge.heading_small }}</p>
+          <h2>{{ home.forge.heading }}</h2>
+          {{ home.forge.text | paras }}
+          <ul class="ledger">
+            {%- for item in home.forge["items"] %}
+            <li><span>{{ item.name }}</span><span>{{ item.note | text }}</span></li>
+            {%- endfor %}
+          </ul>
+          <a class="btn btn-iron" href="#contact">{{ home.forge.button }}</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEAD & ALE ============ -->
+    <section id="brewhouse" class="section section-dark">
+      <div class="wrap">
+        <div class="split brew-split">
+          <div class="split-text">
+            <p class="eyebrow">{{ home.brewhouse.heading_small }}</p>
+            <h2>{{ home.brewhouse.heading }}</h2>
+            {{ home.brewhouse.text | paras("section-intro") }}
+            {%- if home.brewhouse.partner_note %}
+            <p class="partner-note">{{ home.brewhouse.partner_note | text }}</p>
+            {%- endif %}
+          </div>
+          <div class="split-media">
+            <img class="photo photo-dark focus-top" src="{{ home.brewhouse.photo }}" alt="{{ home.brewhouse.photo_alt }}" loading="lazy">
+          </div>
+        </div>
+        {%- if home.brewhouse.photo_strip %}
+        <div class="gallery gallery-brew">
+          {%- for ph in home.brewhouse.photo_strip %}
+          <figure><img{% if ph.focus_top %} class="focus-top"{% endif %} src="{{ ph.image }}" alt="{{ ph.alt }}" loading="lazy">{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        <div class="card-grid">
+          {%- for c in home.brewhouse.cards %}
+          <article class="card tap">
+            <p class="tap-style">{{ c.kind }}</p>
+            <h3>{{ c.title }}</h3>
+            <p>{{ c.text | text }}</p>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GATHERINGS ============ -->
+    <!-- Dates come from content/gatherings.yml. Past dates drop off automatically. -->
+    <section id="gatherings" class="section">
+      <div class="wrap">
+        <p class="eyebrow">{{ home.gatherings.heading_small }}</p>
+        <h2>{{ home.gatherings.heading }}</h2>
+        {{ home.gatherings.text | paras("section-intro") }}
+        <figure class="banner-photo">
+          <img src="{{ home.gatherings.photo }}" alt="{{ home.gatherings.photo_alt }}" loading="lazy">
+        </figure>
+        <div class="event-list">
+          {%- for e in upcoming_events %}
+          <article class="event">
+            <div class="event-date"><span>{{ e.date.strftime("%b") }}</span><strong>{{ e.date.day }}</strong><span>{{ e.date.strftime("%a") }}</span></div>
+            <div class="event-body">
+              <h3>{{ e.title }}</h3>
+              {%- if e.description %}
+              <p>{{ e.description | text }}</p>
+              {%- endif %}
+              {%- set meta = [e.time, e.price, e.spots] | select | list %}
+              {%- if meta %}
+              <p class="event-meta">{{ meta | join(" · ") }}</p>
+              {%- endif %}
+            </div>
+            <a class="btn btn-iron btn-small" href="{{ e.button_link | safe_url }}">{{ e.button_text or "Reserve" }}</a>
+          </article>
+          {%- else %}
+          <article class="event event-tbd">
+            <div class="event-body">
+              <h3>{{ gatherings.no_dates_title }}</h3>
+              <p>{{ gatherings.no_dates_text | text }}</p>
+            </div>
+            <a class="btn btn-iron btn-small" href="#contact">{{ gatherings.no_dates_button }}</a>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <!-- Photos come from content/gallery.yml. -->
+    <section id="gallery" class="section section-dark gallery-section">
+      <div class="wrap">
+        <p class="eyebrow">{{ gallery.heading_small }}</p>
+        <h2>{{ gallery.heading }}</h2>
+        <div class="gallery">
+          {%- for ph in gallery.photos %}
+          <figure><img{% if ph.focus_top %} class="focus-top"{% endif %} src="{{ ph.image }}" alt="{{ ph.alt }}" loading="lazy">{% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}</figure>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section section-parchment">
+      <div class="wrap split split-reverse">
+        <div class="split-media">
+          <img class="photo focus-top" src="{{ home.story.photo }}" alt="{{ home.story.photo_alt }}" loading="lazy">
+        </div>
+        <div class="split-text">
+          <p class="eyebrow">{{ home.story.heading_small }}</p>
+          <h2>{{ home.story.heading }}</h2>
+          {{ home.story.text | paras }}
+          {%- if home.story.signed %}
+          <p class="signature">&mdash; {{ home.story.signed | text }}</p>
+          {%- endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section section-dark">
+      <div class="wrap contact">
+        <div>
+          <p class="eyebrow">{{ home.contact.heading_small }}</p>
+          <h2>{{ home.contact.heading }}</h2>
+          {{ home.contact.text | paras }}
+        </div>
+        <ul class="contact-list">
+          <li><span>Email</span>{{ settings.email | email_link }}</li>
+          <li><span>Location</span><span>{{ settings.location_note | text }}</span></li>
+          {%- if settings.social %}
+          <li><span>Social</span><span>
+            {%- for s in settings.social %}{% if not loop.first %} &middot; {% endif %}
+            {%- if s.url %}<a href="{{ s.url | safe_url('#') }}" target="_blank" rel="noopener">{{ s.name | text }}</a>{% else %}{{ s.name | text }}{% endif %}
+            {%- endfor %}</span></li>
+          {%- endif %}
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="brand-name">{{ settings.site_name }}</p>
+      <p>{{ settings.footer_motto }}</p>
+      <p class="fine">&copy; {{ year }} {{ settings.site_name }}. {{ settings.footer_fine_print | text }}</p>
+    </div>
+  </footer>
+
+</body>
+</html>

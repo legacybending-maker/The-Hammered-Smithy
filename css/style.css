@@ -1,0 +1,282 @@
+/* =========================================================
+   The Hammered Smithy · main stylesheet
+   One file for the whole site. Sections follow the order of
+   index.html. Change colors and fonts in :root only.
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Colors */
+  --iron:        #1f1c1a;  /* near black, forge iron */
+  --iron-soft:   #2c2724;
+  --soot:        #4a423c;
+  --parchment:   #f3ead8;  /* main light background */
+  --parchment-2: #e8dcc2;
+  --ink:         #2a2420;  /* body text on light */
+  --ember:       #b5542a;  /* primary accent, hot metal */
+  --ember-dark:  #8f3f1e;
+  --mead:        #d4a548;  /* honey gold, secondary accent */
+  --line:        rgba(42, 36, 32, 0.18);
+
+  /* Type: system fonts only, no external downloads */
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --font-body: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-label: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; /* the modern maker touch */
+
+  /* Layout */
+  --wrap: 1120px;
+  --radius: 4px;
+  --space: clamp(4rem, 8vw, 7rem);
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--parchment);
+}
+img { max-width: 100%; display: block; }
+a { color: var(--ember-dark); }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+  letter-spacing: 0.01em;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+
+.eyebrow {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 0.8rem;
+}
+
+/* Anything still to be filled in by Jeff. Remove the class once real text is in. */
+.placeholder {
+  background: rgba(212, 165, 72, 0.25);
+  outline: 1px dashed var(--mead);
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+/* ---------- 3. Buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.82rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.95em 1.6em;
+  border-radius: var(--radius);
+  border: 2px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-ember { background: var(--ember); color: var(--parchment); }
+.btn-ember:hover { background: var(--ember-dark); }
+.btn-ghost { border-color: var(--parchment); color: var(--parchment); }
+.btn-ghost:hover { background: var(--parchment); color: var(--iron); }
+.btn-iron { background: var(--iron); color: var(--parchment); }
+.btn-iron:hover { background: var(--ember); }
+.btn-small { padding: 0.7em 1.2em; font-size: 0.74rem; }
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(31, 28, 26, 0.96);
+  border-bottom: 3px solid var(--ember);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-top: 0.9rem; padding-bottom: 0.9rem; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--parchment); }
+.brand-mark { color: var(--mead); font-size: 1.5rem; }
+.brand-name { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: 0.04em; }
+.site-nav { display: flex; gap: 1.4rem; flex-wrap: wrap; align-items: center; }
+.site-nav a {
+  font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--parchment-2); text-decoration: none;
+}
+.site-nav a:hover { color: var(--mead); }
+.site-nav .nav-cta { border: 1px solid var(--mead); padding: 0.5em 0.9em; border-radius: var(--radius); color: var(--mead); }
+
+/* ---------- 5. Hero ---------- */
+.hero {
+  color: var(--parchment);
+  /* Bonfire photo under a dark overlay so the text stays readable */
+  background:
+    linear-gradient(rgba(31, 28, 26, 0.55), rgba(31, 28, 26, 0.85)),
+    url("../images/hero-bonfire.jpg") center 50% / cover,
+    var(--iron);
+  padding: clamp(5rem, 14vw, 10rem) 0 clamp(4rem, 10vw, 8rem);
+  text-align: center;
+}
+.hero .eyebrow { color: var(--mead); }
+.hero h1 { max-width: 20ch; margin-left: auto; margin-right: auto; }
+.lede { font-size: 1.2rem; max-width: 40rem; margin: 0 auto 2.2rem; color: var(--parchment-2); }
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- 6. Pillars ---------- */
+.pillars { background: var(--parchment-2); border-bottom: 1px solid var(--line); }
+.pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.pillar { padding: 2.8rem 2rem; text-align: center; }
+.pillar + .pillar { border-left: 1px solid var(--line); }
+.pillar-icon { font-size: 2rem; color: var(--ember); margin-bottom: 0.5rem; }
+.pillar h2 { font-size: 1.6rem; margin-bottom: 0.4rem; }
+.pillar p { margin: 0; }
+
+/* ---------- 7. Sections ---------- */
+.section { padding: var(--space) 0; }
+.section-intro { max-width: 42rem; font-size: 1.12rem; margin-bottom: 2.5rem; }
+.section-dark { background: var(--iron); color: var(--parchment-2); }
+.section-dark h2, .section-dark h3 { color: var(--parchment); }
+.section-dark .eyebrow { color: var(--mead); }
+.section-dark a { color: var(--mead); }
+.section-parchment {
+  background: var(--parchment-2);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+
+/* Two column text + image */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.split-reverse .split-media { order: 2; }
+.photo-placeholder {
+  aspect-ratio: 4 / 5;
+  display: grid; place-items: center;
+  font-family: var(--font-label); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--parchment-2);
+  background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0 12px, transparent 12px 24px),
+    var(--soot);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 6px var(--parchment), 0 0 0 7px var(--line);
+}
+
+/* Real photos in the split layout */
+.photo {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 6px var(--parchment), 0 0 0 7px var(--line);
+}
+.photo.focus-top { object-position: center 12%; }
+.section-parchment .photo { box-shadow: 0 0 0 6px var(--parchment-2), 0 0 0 7px var(--line); }
+
+/* Wide photo under a section intro */
+.banner-photo { margin: 0 0 2.5rem; }
+.banner-photo img {
+  width: 100%; height: auto; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 25%;
+  border-radius: var(--radius); border-bottom: 4px solid var(--ember);
+}
+
+/* Gallery grid */
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+.gallery figure { margin: 0; position: relative; overflow: hidden; border-radius: var(--radius); }
+.gallery img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: transform 0.4s; }
+.gallery .focus-top { object-position: center 15%; }
+.gallery figure:hover img { transform: scale(1.04); }
+.gallery figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 1.6rem 0.9rem 0.7rem;
+  background: linear-gradient(transparent, rgba(21, 19, 17, 0.85));
+  font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--parchment);
+}
+
+/* Brewhouse */
+.photo-dark { box-shadow: 0 0 0 6px var(--iron-soft), 0 0 0 7px rgba(212, 165, 72, 0.35); }
+.brew-split { margin-bottom: 2.5rem; }
+.partner-note { font-style: italic; border-left: 3px solid var(--mead); padding-left: 1rem; }
+/* Any number of photos share one row on wide screens */
+.gallery-brew { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; margin: 0 0 2.5rem; }
+
+/* Ledger list (forge categories) */
+.ledger { list-style: none; padding: 0; margin: 1.5rem 0 2rem; border-top: 1px solid var(--line); }
+.ledger li {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 0; border-bottom: 1px solid var(--line);
+}
+.ledger li span:first-child { font-family: var(--font-display); font-weight: 700; }
+.ledger li span:last-child { text-align: right; font-size: 0.95rem; }
+
+/* Cards (brews) */
+.card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.card {
+  background: var(--iron-soft);
+  border: 1px solid rgba(212, 165, 72, 0.25);
+  border-top: 4px solid var(--mead);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+}
+.tap-style, .tap-meta, .event-meta {
+  font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.tap-style { color: var(--mead); margin-bottom: 0.4rem; }
+.tap-meta { margin: 0; opacity: 0.85; }
+
+/* Events (gatherings) */
+.event-list { display: grid; gap: 1rem; }
+.event {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; align-items: center;
+  padding: 1.5rem; background: #fbf6ea;
+  border: 1px solid var(--line); border-left: 4px solid var(--ember); border-radius: var(--radius);
+}
+.event-date {
+  display: grid; text-align: center; min-width: 4.5rem;
+  font-family: var(--font-label); text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.78rem;
+  color: var(--ember);
+}
+.event-date strong { font-family: var(--font-display); font-size: 2rem; color: var(--ink); letter-spacing: 0; }
+.event h3 { margin-bottom: 0.3rem; }
+.event-tbd { grid-template-columns: 1fr auto; }
+.event p { margin-bottom: 0.4rem; }
+.event-meta { color: var(--soot); margin: 0; }
+
+.signature { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+.contact-list { list-style: none; padding: 0; margin: 0; }
+.contact-list li { display: grid; grid-template-columns: 7rem 1fr; padding: 0.9rem 0; border-bottom: 1px solid rgba(243, 234, 216, 0.15); }
+.contact-list li > span:first-child {
+  font-family: var(--font-label); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mead);
+  padding-top: 0.2rem;
+}
+
+/* ---------- 8. Footer ---------- */
+.site-footer {
+  background: #151311; color: var(--parchment-2);
+  border-top: 3px solid var(--ember); padding: 3rem 0; text-align: center;
+}
+.site-footer .brand-name { color: var(--parchment); margin-bottom: 0.3rem; }
+.site-footer p { margin: 0 0 0.4rem; }
+.site-footer .fine { font-size: 0.85rem; opacity: 0.75; margin-top: 1rem; }
+
+/* ---------- 9. Small screens ---------- */
+@media (max-width: 820px) {
+  .pillar-grid, .card-grid, .split, .contact { grid-template-columns: 1fr; }
+  .pillar + .pillar { border-left: 0; border-top: 1px solid var(--line); }
+  .split-reverse .split-media { order: 0; }
+  .photo-placeholder, .photo { aspect-ratio: 4 / 3; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .gallery-brew { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+  .gallery-brew figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .gallery-brew figure:last-child:nth-child(odd) img { aspect-ratio: 16 / 9; }
+  .banner-photo img { aspect-ratio: 4 / 3; }
+  .event { grid-template-columns: auto 1fr; }
+  .event .btn { grid-column: 1 / -1; justify-self: start; }
+  .site-nav { gap: 0.9rem; }
+}

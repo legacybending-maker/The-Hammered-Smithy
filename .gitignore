@@ -1,0 +1,6 @@
+# Built output. The server makes this with: python3 build.py
+public/
+public.new/
+public.old/
+__pycache__/
+.DS_Store

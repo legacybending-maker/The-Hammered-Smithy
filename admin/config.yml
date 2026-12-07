@@ -1,0 +1,211 @@
+# Settings for the site editor at /admin (Sveltia CMS, a drop-in for Decap/Netlify CMS).
+# Docs: https://sveltiacms.app/en/docs
+#
+# Each "file" below is one form in the editor and one file in content/.
+# If you add a field to a form, also use it in templates/ so it shows on the site,
+# and add the same key to the content file so the build has it.
+
+backend:
+  name: github
+  repo: legacybending-maker/The-Hammered-Smithy
+  branch: main
+  commit_messages:
+    create: "Site editor: add {{path}}"
+    update: "Site editor: update {{path}}"
+    delete: "Site editor: delete {{path}}"
+    uploadMedia: "Site editor: add photo {{path}}"
+    deleteMedia: "Site editor: remove photo {{path}}"
+
+site_url: https://thehammeredsmithy.com
+display_url: https://thehammeredsmithy.com
+
+# Photos uploaded in the editor go in images/ and are shrunk and converted to WebP
+# in the browser before upload. Re-encoding also drops phone GPS/location data.
+media_folder: images
+public_folder: /images
+media_libraries:
+  default:
+    config:
+      max_file_size: 26214400   # 25 MB, before shrinking
+      slugify_filename: true    # "My Photo.JPG" becomes "my-photo.webp"
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 1600
+          height: 1600
+
+editor:
+  preview: false   # the site is built on the server, so the editor shows forms only
+
+collections:
+  - name: website
+    label: Website
+    icon: edit
+    files:
+
+      # ---------------- GATHERINGS ----------------
+      - name: gatherings
+        label: Gatherings (dates)
+        file: content/gatherings.yml
+        description: Add, change or remove gathering dates. Past dates drop off the site by themselves.
+        fields:
+          - name: events
+            label: Upcoming gatherings
+            label_singular: gathering
+            widget: list
+            required: false
+            summary: "{{fields.date}} · {{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string, hint: "e.g. Forge your first hook" }
+              - { name: date, label: Date, widget: datetime, format: YYYY-MM-DD, time_format: false }
+              - { name: time, label: Time, widget: string, required: false, hint: "e.g. 10 AM to 2 PM" }
+              - { name: price, label: Price, widget: string, required: false, hint: "e.g. $85" }
+              - { name: spots, label: Spots, widget: string, required: false, hint: "e.g. 6 spots, or Sold out" }
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: button_text, label: Button wording, widget: string, required: false, default: Reserve }
+              - { name: button_link, label: Button link, widget: string, required: false, default: "#contact",
+                  hint: "Leave as #contact to send people to the contact section, or paste a ticket link." }
+          - { name: no_dates_title, label: "When there are no dates: heading", widget: string }
+          - { name: no_dates_text, label: "When there are no dates: message", widget: text }
+          - { name: no_dates_button, label: "When there are no dates: button wording", widget: string }
+
+      # ---------------- GALLERY ----------------
+      - name: gallery
+        label: Gallery (photos)
+        file: content/gallery.yml
+        description: The photo grid near the bottom of the homepage. Drag to reorder. Multiples of 3 look tidiest.
+        fields:
+          - { name: heading_small, label: Small label above heading, widget: string }
+          - { name: heading, label: Heading, widget: string }
+          - name: photos
+            label: Photos
+            label_singular: photo
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: alt, label: Describe the photo (for blind visitors and Google), widget: string }
+              - { name: caption, label: Caption, widget: string, required: false }
+              - { name: focus_top, label: Keep the top of the photo in view (faces), widget: boolean, required: false, default: false }
+
+      # ---------------- HOMEPAGE TEXT ----------------
+      - name: home
+        label: Homepage text
+        file: content/home.yml
+        description: "Wording for each section. Blank line = new paragraph. Link: [words](https://...). Other [square brackets] show as a dashed 'fill me in' box."
+        fields:
+          - name: hero
+            label: Top banner
+            widget: object
+            fields:
+              - { name: headline, label: Big headline (each line on its own line), widget: text }
+              - { name: intro, label: Intro, widget: text }
+              - { name: button_main, label: Main button wording, widget: string }
+              - { name: button_second, label: Second button wording, widget: string }
+          - name: pillars
+            label: Three pillars
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: icon, label: Icon (an emoji), widget: string }
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: forge
+            label: The Forge
+            widget: object
+            fields:
+              - { name: heading_small, label: Small label (also the menu link), widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - name: items
+                label: Things we forge
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Item, widget: string }
+                  - { name: note, label: Short note, widget: string, required: false }
+              - { name: button, label: Button wording, widget: string }
+              - { name: photo, label: Photo, widget: image }
+              - { name: photo_alt, label: Describe the photo, widget: string }
+          - name: brewhouse
+            label: The Brewhouse
+            widget: object
+            fields:
+              - { name: heading_small, label: Small label (also the menu link), widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: partner_note, label: Craft & Cauldron note, widget: text, required: false }
+              - { name: photo, label: Photo, widget: image }
+              - { name: photo_alt, label: Describe the photo, widget: string }
+              - name: photo_strip
+                label: Row of brewing photos
+                label_singular: photo
+                widget: list
+                required: false
+                summary: "{{fields.caption}}"
+                fields:
+                  - { name: image, label: Photo, widget: image }
+                  - { name: alt, label: Describe the photo (for blind visitors and Google), widget: string }
+                  - { name: caption, label: Caption, widget: string, required: false }
+                  - { name: focus_top, label: Keep the top of the photo in view (faces), widget: boolean, required: false, default: false }
+              - name: cards
+                label: Brew cards
+                label_singular: card
+                widget: list
+                summary: "{{fields.kind}}: {{fields.title}}"
+                fields:
+                  - { name: kind, label: Kind (Mead, Beer, Wine...), widget: string }
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+          - name: gatherings
+            label: Gatherings section (dates are edited under "Gatherings (dates)")
+            widget: object
+            fields:
+              - { name: heading_small, label: Small label (also the menu link), widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: photo, label: Photo, widget: image }
+              - { name: photo_alt, label: Describe the photo, widget: string }
+          - name: story
+            label: Our Story
+            widget: object
+            fields:
+              - { name: heading_small, label: Small label (also the menu link), widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Your story, widget: text }
+              - { name: signed, label: Signed by, widget: string, required: false }
+              - { name: photo, label: Photo, widget: image }
+              - { name: photo_alt, label: Describe the photo, widget: string }
+          - name: contact
+            label: Get in Touch
+            widget: object
+            fields:
+              - { name: heading_small, label: Small label (also the menu button), widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+
+      # ---------------- SITE SETTINGS ----------------
+      - name: settings
+        label: Site settings & contact
+        file: content/settings.yml
+        description: Name, email, social links and footer.
+        fields:
+          - { name: site_name, label: Business name, widget: string }
+          - { name: page_title, label: Browser tab title, widget: string }
+          - { name: description, label: Google description (one sentence), widget: text }
+          - { name: established, label: Year established, widget: string }
+          - { name: town, label: Town, widget: string }
+          - { name: email, label: Contact email, widget: string }
+          - { name: location_note, label: Location note, widget: string }
+          - name: social
+            label: Social links
+            label_singular: link
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Name (e.g. Instagram), widget: string }
+              - { name: url, label: Link, widget: string, required: false }
+          - { name: footer_motto, label: Footer motto, widget: string }
+          - { name: footer_fine_print, label: Footer fine print, widget: string, required: false }
